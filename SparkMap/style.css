@@ -1,0 +1,289 @@
+/* 心跳脉冲加载动画 */
+.heartbeat-pulse {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FF0055;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    box-shadow: 0 0 0 rgba(255, 0, 85, 0.7);
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.7);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(255, 0, 85, 0);
+    }
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+/* 进度条脉冲动画 */
+.pulse-progress {
+    animation: pulse-slide 2s ease-in-out infinite;
+}
+
+@keyframes pulse-slide {
+    0% {
+        width: 20%;
+        opacity: 0.8;
+    }
+    50% {
+        width: 45%;
+        opacity: 1;
+    }
+    100% {
+        width: 20%;
+        opacity: 0.8;
+    }
+}
+
+/* 气泡头像样式 */
+.avatar-bubble {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 女性头像金色边框 */
+.avatar-bubble.female {
+    border-color: #FFD700;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+/* 头像悬停效果 */
+.avatar-bubble:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 20px rgba(255, 0, 85, 0.3);
+}
+
+/* 昵称标签 */
+.avatar-label {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    max-width: 60px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 安全盾小图标 */
+.shield-badge {
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    font-size: 24px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* 用户卡片弹窗缩放动画 */
+.animate-zoom-in {
+    animation: zoomIn 0.3s ease-out;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 导航栏活跃状态 */
+.navBtn {
+    color: #999;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.navBtn.active {
+    background: #FF0055;
+    color: white;
+    border-radius: 8px;
+}
+
+.navBtn.active .nav-label {
+    color: white;
+}
+
+/* 页面过渡 */
+.page {
+    transition: opacity 0.3s ease;
+}
+
+.page.hidden {
+    display: none;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* 深色模式滚动条 */
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* 聊天窗口拖拽样式 */
+#chatWindow {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#chatWindow.dragging {
+    opacity: 0.9;
+}
+
+/* 消息气泡样式 */
+.chat-message-own {
+    justify-content: flex-end;
+}
+
+.chat-message-own .chat-bubble {
+    background: #FF0055;
+    color: white;
+    border-radius: 18px 18px 2px 18px;
+}
+
+.chat-message-other .chat-bubble {
+    background: #f0f0f0;
+    color: #333;
+    border-radius: 18px 18px 18px 2px;
+}
+
+.chat-bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 按钮悬停效果 */
+button {
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* 弹窗背景虚化 */
+#permissionModal,
+#locationDeniedModal,
+#userCardModal,
+#paymentModal,
+#checkInModal,
+#posterModal,
+#femaleRewardModal {
+    backdrop-filter: blur(4px);
+}
+
+/* 高德地图容器适配深色模式 */
+#map {
+    background: white;
+}
+
+body.dark #map {
+    filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* 聊天窗口打开动画 */
+#chatWindow {
+    bottom: 80px;
+    right: 16px;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#chatWindow.open {
+    transform: translateX(0);
+}
+
+#chatWindow:not(.open) {
+    transform: translateX(400px);
+}
+
+/* 指示器脉冲 */
+#msgBadge {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* 表单输入聚焦 */
+input:focus-visible {
+    outline: none;
+    ring: 2px;
+    ring-color: #FF0055;
+}
+
+/* 过渡平滑 */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

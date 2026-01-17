@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkMap - 安全遇见</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://webapi.amap.com/maps?v=2.0&key=0608392786ffb31c53339f731739345c"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white dark:bg-[#0A0A0A] overflow-hidden">
+    <div id="app" class="w-full h-screen flex flex-col">
+        <div id="mapPage" class="page flex flex-col w-full h-full">
+            <div class="relative z-10 bg-white dark:bg-[#1A1A1A] border-b border-gray-200 dark:border-gray-800 px-4 py-3 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <h1 class="text-lg font-bold text-black dark:text-white">SparkMap</h1>
+                    <div class="flex gap-2">
+                        <button id="langToggle" class="px-3 py-1 text-xs bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">EN/中</button>
+                        <button id="settingsBtn" class="px-3 py-1 text-xs bg-[#FF0055] text-white rounded-lg hover:opacity-80 transition">⚙️</button>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-600 dark:text-gray-400">
+                    <span id="onlineCount">当前在线 23 人</span>
+                    <div class="mt-1 w-full bg-gray-300 dark:bg-gray-700 h-1 rounded-full overflow-hidden">
+                        <div class="pulse-progress h-full bg-[#FF0055] w-1/3 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="mapContainer" class="flex-1 relative">
+                <div id="map" class="w-full h-full"></div>
+                <div id="loadingSpinner" class="absolute inset-0 flex items-center justify-center bg-white dark:bg-[#0A0A0A] bg-opacity-80 dark:bg-opacity-80 z-50">
+                    <div class="heartbeat-pulse"></div>
+                </div>
+                <button id="locateBtn" class="absolute bottom-24 right-4 z-20 bg-white dark:bg-gray-800 border-2 border-[#FF0055] rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:shadow-xl transition dark:text-white">📍</button>
+            </div>
+            <nav class="z-20 bg-white dark:bg-[#1A1A1A] border-t border-gray-200 dark:border-gray-800 px-4 py-2 flex justify-around items-center">
+                <button class="navBtn active flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="mapPage"><span class="text-xl">🗺️</span><span class="text-xs nav-label">地图</span></button>
+                <button class="navBtn flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="messagesPage"><span class="text-xl">💬</span><span class="text-xs nav-label">消息</span></button>
+                <button class="navBtn flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="myPage"><span class="text-xl">👤</span><span class="text-xs nav-label">我的</span></button>
+            </nav>
+        </div>
+        <div id="messagesPage" class="page hidden w-full h-full flex flex-col">
+            <div class="bg-white dark:bg-[#1A1A1A] border-b border-gray-200 dark:border-gray-800 px-4 py-3"><h2 class="text-lg font-bold text-black dark:text-white">消息</h2></div>
+            <div class="flex-1 overflow-y-auto"><div id="messagesList" class="divide-y divide-gray-200 dark:divide-gray-800"><div class="p-4 hover:bg-gray-100 dark:hover:bg-gray-900 cursor-pointer transition"><div class="flex justify-between items-start mb-2"><span class="font-semibold text-gray-900 dark:text-white">小玥</span><span class="text-xs text-gray-500 dark:text-gray-400">2 小时前</span></div><p class="text-sm text-gray-600 dark:text-gray-300">最近吗？</p></div></div></div>
+            <nav class="z-20 bg-white dark:bg-[#1A1A1A] border-t border-gray-200 dark:border-gray-800 px-4 py-2 flex justify-around items-center">
+                <button class="navBtn flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="mapPage"><span class="text-xl">🗺️</span><span class="text-xs nav-label">地图</span></button>
+                <button class="navBtn active flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="messagesPage"><span class="text-xl">💬</span><span class="text-xs nav-label">消息</span></button>
+                <button class="navBtn flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="myPage"><span class="text-xl">👤</span><span class="text-xs nav-label">我的</span></button>
+            </nav>
+        </div>
+        <div id="myPage" class="page hidden w-full h-full flex flex-col">
+            <div class="bg-white dark:bg-[#1A1A1A] border-b border-gray-200 dark:border-gray-800 px-4 py-3"><h2 class="text-lg font-bold text-black dark:text-white">我的</h2></div>
+            <div class="flex-1 overflow-y-auto">
+                <div class="bg-white dark:bg-[#1A1A1A] border-b border-gray-200 dark:border-gray-800 p-4">
+                    <div class="flex items-center gap-4 mb-4"><img id="myAvatar" src="https://via.placeholder.com/80" alt="avatar" class="w-16 h-16 rounded-full border-2 border-[#FF0055]"><div><h3 id="myNickname" class="font-bold text-gray-900 dark:text-white">小红</h3><p id="myID" class="text-sm text-gray-600 dark:text-gray-400">ID: spark_001</p><p class="text-sm text-[#FF0055] font-semibold">破冰券: <span id="ticketBalance">3</span> 张</p></div></div>
+                    <div id="myQRCode" class="bg-gray-100 dark:bg-gray-900 p-3 rounded-lg w-24 h-24 mx-auto mb-4"></div>
+                </div>
+                <div class="divide-y divide-gray-200 dark:divide-gray-800">
+                    <div class="p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-900 transition"><span class="text-gray-900 dark:text-white">隐身模式</span><label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="stealth" class="sr-only peer"><div class="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#FF0055] dark:peer-focus:ring-[#FF0055] rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-[#FF0055]"></div></label></div>
+                    <div class="p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-900 transition"><span class="text-gray-900 dark:text-white">安全盾</span><label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="safeShield" class="sr-only peer" checked><div class="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#FF0055] dark:peer-focus:ring-[#FF0055] rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-[#FF0055]"></div></label></div>
+                    <button id="inviteFriend" class="w-full p-4 text-left text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-900 transition flex items-center justify-between"><span>邀请闺蜜</span><span>→</span></button>
+                    <button id="emergencyBtn" class="w-full p-4 text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900 transition flex items-center justify-between"><span>🆘 一键报警</span><span>→</span></button>
+                </div>
+            </div>
+            <nav class="z-20 bg-white dark:bg-[#1A1A1A] border-t border-gray-200 dark:border-gray-800 px-4 py-2 flex justify-around items-center">
+                <button class="navBtn flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="mapPage"><span class="text-xl">🗺️</span><span class="text-xs nav-label">地图</span></button>
+                <button class="navBtn flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="messagesPage"><span class="text-xl">💬</span><span class="text-xs nav-label">消息</span></button>
+                <button class="navBtn active flex flex-col items-center gap-1 py-2 px-4 rounded-lg transition" data-page="myPage"><span class="text-xl">👤</span><span class="text-xs nav-label">我的</span></button>
+            </nav>
+        </div>
+    </div>
+    <div id="permissionModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 max-w-sm mx-4 shadow-2xl"><h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">获取位置权限</h2><p class="text-gray-600 dark:text-gray-400 mb-6">SparkMap 需要获取您的精确位置来显示附近的小伙伴。您的位置信息将被加密存储。</p><div class="flex gap-3"><button id="denyPermission" class="flex-1 px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">拒绝</button><button id="grantPermission" class="flex-1 px-4 py-2 bg-[#FF0055] text-white rounded-lg hover:opacity-90 transition font-semibold">允许</button></div></div></div>
+    <div id="locationDeniedModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 max-w-sm mx-4 shadow-2xl"><h2 class="text-xl font-bold text-red-600 mb-3">⚠️ 位置权限被拒绝</h2><p class="text-gray-600 dark:text-gray-400 mb-6">请在浏览器设置中允许位置权限，否则无法使用地图功能。</p><button id="retryLocation" class="w-full px-4 py-2 bg-[#FF0055] text-white rounded-lg hover:opacity-90 transition font-semibold">重试</button></div></div>
+    <div id="userCardModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden animate-zoom-in"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl max-w-sm mx-4 shadow-2xl overflow-hidden"><div class="relative h-64 bg-gradient-to-br from-[#FF0055] to-pink-600"><img id="userCardAvatar" src="https://via.placeholder.com/300" alt="user" class="w-full h-full object-cover"><button id="closeCardModal" class="absolute top-4 right-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 transition">✕</button><span id="shieldIcon" class="hidden absolute bottom-4 right-4 text-3xl">🛡️</span></div><div class="p-6"><div class="mb-4"><h3 id="userCardNickname" class="text-2xl font-bold text-gray-900 dark:text-white">小玥</h3><p id="userCardAge" class="text-sm text-gray-600 dark:text-gray-400">23 岁 · 北京</p><div class="mt-2 flex gap-2 flex-wrap"><span id="userCardTag" class="inline-block px-3 py-1 bg-[#FF0055] bg-opacity-10 text-[#FF0055] text-xs rounded-full">软妹</span></div></div><div class="mb-4 p-3 bg-gray-100 dark:bg-gray-900 rounded-lg flex items-center justify-between"><span class="text-sm text-gray-700 dark:text-gray-300">语音简介</span><button id="voicePlayBtn" class="text-[#FF0055] hover:opacity-80 transition">▶️ 播放</button></div><div class="flex gap-3"><button id="sayHiBtn" class="flex-1 px-4 py-3 bg-[#FF0055] text-white rounded-xl font-semibold hover:opacity-90 transition shadow-md hover:shadow-lg">Say Hi</button><button id="reportBtn" class="flex-1 px-4 py-3 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-xl hover:bg-gray-300 dark:hover:bg-gray-600 transition">举报</button></div></div></div></div>
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 max-w-sm mx-4 shadow-2xl"><h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">购买破冰券</h2><p class="text-gray-600 dark:text-gray-400 mb-6">2 元 = 1 张破冰券，立即说 Hi 吧！</p><div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg mb-6"><div id="paymentQR" class="flex items-center justify-center h-48"><div class="text-center"><p class="text-gray-600 dark:text-gray-400 mb-3">选择支付方式</p><div class="flex gap-3 justify-center"><button id="alipayBtn" class="px-4 py-2 bg-[#1677FF] text-white rounded-lg hover:opacity-90 transition">支付宝</button><button id="wechatBtn" class="px-4 py-2 bg-[#09B981] text-white rounded-lg hover:opacity-90 transition">微信</button></div></div></div></div><button id="closePaymentModal" class="w-full px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">取消</button></div></div>
+    <div id="chatWindow" class="fixed bottom-0 right-0 w-72 h-96 bg-white dark:bg-[#1A1A1A] rounded-t-2xl shadow-2xl z-40 transform translate-x-full transition-transform cursor-move hidden flex flex-col"><div class="bg-[#FF0055] text-white p-4 rounded-t-2xl flex items-center justify-between"><div><h3 id="chatTitle" class="font-semibold">小玥</h3><p class="text-xs opacity-90">在线</p></div><button id="closeChatBtn" class="text-white hover:opacity-80 transition">✕</button></div><div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50 dark:bg-gray-900"><div class="flex justify-start"><div class="bg-white dark:bg-gray-800 rounded-lg px-3 py-2 max-w-xs shadow-sm"><p class="text-sm text-gray-900 dark:text-white">嘿，最近吗？</p></div></div></div><div class="p-3 bg-white dark:bg-[#1A1A1A] border-t border-gray-200 dark:border-gray-800"><div class="flex gap-2"><input id="chatInput" type="text" placeholder="说点什么..." class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg dark:bg-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF0055]"><button id="sendBtn" class="px-4 py-2 bg-[#FF0055] text-white rounded-lg hover:opacity-90 transition">发送</button></div></div></div>
+    <div id="checkInModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 max-w-sm mx-4 shadow-2xl text-center"><h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">心动座打卡</h2><p class="text-gray-600 dark:text-gray-400 mb-6">您已进入打卡范围！扫码确认即可获得 1 张破冰券</p><div class="bg-gray-100 dark:bg-gray-900 p-6 rounded-lg mb-6"><div id="checkInQR" class="inline-block"></div></div><button id="closeCheckInModal" class="w-full px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">关闭</button></div></div>
+    <div id="posterModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 max-w-sm mx-4 shadow-2xl"><h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">邀请闺蜜</h2><canvas id="posterCanvas" class="w-full bg-gradient-to-br from-[#FF0055] to-pink-600 rounded-lg mb-4" width="400" height="600"></canvas><div class="flex gap-3"><button id="downloadPosterBtn" class="flex-1 px-4 py-2 bg-[#FF0055] text-white rounded-lg hover:opacity-90 transition font-semibold">下载海报</button><button id="closePosterModal" class="flex-1 px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">关闭</button></div></div></div>
+    <div id="nightModeAlert" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-[#FF0055] text-white px-6 py-3 rounded-lg shadow-lg z-40 hidden">🌙 深夜模式已开启，请白天再来</div>
+    <div id="femaleRewardModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"><div class="bg-white dark:bg-[#1A1A1A] rounded-2xl p-6 max-w-sm mx-4 shadow-2xl"><h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">🎁 注册礼物</h2><div class="bg-gradient-to-br from-[#FF0055] to-pink-600 text-white p-6 rounded-xl mb-6 text-center"><p class="text-sm opacity-90 mb-2">免费获得</p><h3 class="text-2xl font-bold mb-2">安全盾 Pro</h3><p class="text-lg font-semibold">30 天</p></div><p class="text-gray-600 dark:text-gray-400 mb-4 text-sm">✓ 位置偏移（200-300m）<br>✓ 一键报警功能<br>✓ 录屏存证</p><button id="claimRewardBtn" class="w-full px-4 py-3 bg-[#FF0055] text-white rounded-lg hover:opacity-90 transition font-semibold">立即领取</button></div></div>
+    <script src="app.js"></script>
+</body>
+</html>
